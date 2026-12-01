@@ -94,22 +94,23 @@ currently declares **106,277 skills from 2,138 repos**: 85,527 from ClawHub,
 official. This repository is not in it — it is hours old, and skills.sh has no
 submit button; it crawls public GitHub repos on its own schedule.
 
-Three real ways to be found, in increasing effort:
+Two real ways to be found, in increasing effort:
 
 ```bash
-# 1. your own machine, right now — a tap walks skills/<name>/SKILL.md
-hermes skills tap add Igggr/make-no-mistake
+# 1. a GitHub registry — opens a PR against the registry repo you name
+hermes skills publish ./ --to github --repo owner/registry
 
-# 2. a GitHub registry — opens a PR against the registry repo you name
-hermes skills publish ./skills/make-no-mistake --to github --repo owner/registry
-
-# 3. the biggest registry in that index — needs a ClawHub account
-clawhub login && clawhub skill publish ./skills/make-no-mistake --slug make-no-mistake
+# 2. the biggest registry in that index — needs a ClawHub account
+clawhub login && clawhub skill publish ./ --slug make-no-mistake
 ```
 
-The repo therefore keeps the skill in two places: `SKILL.md` at the root (what
-the install URL above fetches) and `skills/make-no-mistake/SKILL.md` (the layout
-taps and crawlers walk). CI fails if the two files stop being byte-identical.
+(A Hermes *tap* is not an option here: `hermes skills tap add` walks
+`skills/<name>/SKILL.md`, and this repo deliberately keeps a single `SKILL.md` at
+the root. Install locally from the URL above instead.)
+
+The repo keeps exactly one `SKILL.md`, at the root: importers that list every
+`SKILL.md` in a repository (ClawHub's "Import from GitHub", skills.sh) then see
+one skill instead of two. CI fails if a second copy ever appears.
 
 ## Benchmarks
 

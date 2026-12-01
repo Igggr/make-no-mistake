@@ -73,10 +73,8 @@ def test_readme_does_not_claim_zero_bytes():
     assert "0 B`" not in README.read_text(encoding="utf-8")
 
 
-def test_mirrored_copy_matches_root():
-    # Root SKILL.md is the install URL; skills/<name>/SKILL.md is the layout that
-    # GitHub taps and registry crawlers walk. Two copies only stay honest if they
-    # are byte-identical, so CI enforces exactly that.
-    mirror = SKILL.parent / "skills" / "make-no-mistake" / "SKILL.md"
-    assert mirror.is_file(), "mirrored skill copy is missing"
-    assert mirror.read_bytes() == SKILL.read_bytes(), "mirror drifted from the root SKILL.md"
+def test_only_one_skill_file():
+    # One repo, one SKILL.md. A second copy (e.g. a skills/<name>/ mirror for taps)
+    # makes GitHub importers list the repo twice, and nobody wants two of these.
+    found = sorted(p.relative_to(SKILL.parent).as_posix() for p in SKILL.parent.rglob("SKILL.md"))
+    assert found == ["SKILL.md"], f"expected exactly one SKILL.md, found {found}"
