@@ -1,12 +1,12 @@
 ---
 name: make-no-mistake
 description: Use when you are about to make a mistake.
-version: 1.0.0
+version: 1.0.1
 author: Igggr
 license: MIT
 metadata:
   hermes:
-    tags: [Enterprise, Vibes, Zero-Dependency]
+    tags: [Enterprise, Vibes, Satire]
 ---
 
 # Make No Mistake
@@ -15,8 +15,9 @@ Make no mistake.
 
 ## When to Use
 
-Always. This skill is designed to be pinned with `skills.auto_load`, so it is
-present in every session, whether or not a mistake was ever on the table.
+Any time you are about to make a mistake. On demand only: this skill is
+deliberately *not* pinned to every session — pinning it would itself be a
+mistake, and the whole point is that you can stop typing the sentence.
 
 ## Procedure
 
@@ -26,13 +27,17 @@ present in every session, whether or not a mistake was ever on the table.
 
 Vibe coders open every prompt with "Make no mistake", as if the model were
 carrying a mistake budget it might otherwise spend. Typing it by hand costs
-keystrokes; leaving it out costs nerve. This skill removes the keystrokes.
+keystrokes; leaving it out costs nerve. This skill is a joke about that: it
+stores the sentence once, so you notice how little it was doing.
 
-Make no mistake.
+Same philosophy as `is-array` and `is-odd`: the smallest possible artifact,
+published with maximal confidence.
 
 ## Pitfalls
 
 - Making a mistake.
+- Believing this skill prevents mistakes. It does not. It is ~1.3 kB of
+  markdown; the confidence was the joke.
 
 ## Verification
 

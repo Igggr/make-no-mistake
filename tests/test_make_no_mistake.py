@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1] / "SKILL.md"
+README = Path(__file__).resolve().parents[1] / "README.md"
 
 
 def skill_text() -> str:
@@ -56,3 +57,17 @@ def test_has_no_code():
     # A skill that shipped code would have somewhere to make a mistake.
     body = skill_text().split("---", 2)[2]
     assert "```" not in body
+
+
+def test_readme_size_claim_is_true():
+    # The first version of this README claimed "0 B" and the repo shipped the lie
+    # in a badge. Now the claim is checked: the table must match the file.
+    table = re.search(r"\*\*`make-no-mistake`\*\*\s*\|\s*\*\*([\d,]+) B\*\*", README.read_text(encoding="utf-8"))
+    assert table, "benchmark table row for make-no-mistake not found"
+    declared = int(table.group(1).replace(",", ""))
+    actual = len(SKILL.read_bytes())
+    assert declared == actual, f"README claims {declared} B, file is {actual} B"
+
+
+def test_readme_does_not_claim_zero_bytes():
+    assert "0 B`" not in README.read_text(encoding="utf-8")

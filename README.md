@@ -2,92 +2,119 @@
 
 [![CI](https://github.com/Igggr/make-no-mistake/actions/workflows/ci.yml/badge.svg)](https://github.com/Igggr/make-no-mistake/actions/workflows/ci.yml)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![bundle size](https://img.shields.io/badge/bundle%20size-0%20B-brightgreen)
+![size](https://img.shields.io/badge/SKILL.md-1.3%20kB-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 ![mistakes](https://img.shields.io/badge/mistakes-0-brightgreen)
 
 > Make no mistake.
 
-A [Hermes Agent](https://hermes-agent.nousresearch.com/docs) skill. One instruction.
-Pinned into every session. Zero dependencies, zero code, zero bytes of JavaScript.
+A joke [skill](https://agentskills.io) in the tradition of `is-array` and
+`is-odd`: the smallest possible artifact, published with maximal confidence. It
+stores the one sentence every vibe coder types before the prompt, so you can
+finally see how little that sentence was doing.
+
+It is not a framework. It is not a proxy. It does not make anything faster. It
+is ~1.3 kB of markdown, 0 dependencies, 100% test coverage, and one line of
+instruction.
 
 ## The problem
 
-Every vibe coder opens the prompt with the same incantation:
+Every prompt starts the same way:
 
 ```
 Make no mistake: implement auth, fix the bug and don't break anything.
 ```
 
 The model has no mistake budget. The sentence changes nothing except your token
-bill and your sense of control. But you keep typing it, because on the one
-occasion you skipped it, something broke and you now type it forever.
-
-## The solution
-
-Type it once — into a skill. `skills.auto_load` pins the skill into every
-session, so "Make no mistake" is already in the context before you say
-anything. Including the sessions where it would have helped.
+bill and your sense of control. But you keep typing it, because the one time you
+skipped it, something broke, and now you type it forever.
 
 ## Install
+
+### Hermes Agent
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/Igggr/make-no-mistake/main/SKILL.md
 ```
 
-Then pin it, so it loads always, not just when the model feels mistakey:
+That puts the skill on disk and makes it available as `/make-no-mistake`.
+Nothing is pinned. If you genuinely want the sentence in every single session,
+Hermes has a real mechanism for it:
 
-```yaml
-# ~/.hermes/config.yaml  (or ~/.hermes/profiles/<profile>/config.yaml)
-skills:
-  auto_load:
-    - make-no-mistake
+```bash
+hermes config set skills.auto_load '["make-no-mistake"]'   # on, new sessions only
+hermes config set skills.auto_load '[]'                    # off again
 ```
 
-Restart the session. From now on, every prompt you write starts with a promise
-you didn't make.
+### Claude Code
 
-## Usage
-
-You don't. That is the feature.
-
-If you want it manually for one session:
-
+```bash
+mkdir -p ~/.claude/skills/make-no-mistake
+curl -fsSL https://raw.githubusercontent.com/Igggr/make-no-mistake/main/SKILL.md \
+  -o ~/.claude/skills/make-no-mistake/SKILL.md
 ```
-/make-no-mistake
+
+Claude Code loads a skill's body only when the skill is used, so the file alone
+does not put the sentence in every session. For that, put it where `CLAUDE.md`
+lives — that file is always in context:
+
+```bash
+echo 'Make no mistake.' >> ~/.claude/CLAUDE.md
 ```
+
+### Codex
+
+Codex reads `AGENTS.md` before any work — the global file lives in its home
+directory (default `~/.codex`), and project files are merged from the repo root
+down to the current directory, up to 32 KiB combined:
+
+```bash
+echo 'Make no mistake.' >> ~/.codex/AGENTS.md
+```
+
+For a single project, append to `./AGENTS.md` instead.
 
 ## Benchmarks
 
-Measured on a laptop, in a coffee shop, on battery.
+Measured with `wc -c` on the actual files, not estimated:
 
-| Package           | Size    | Dependencies | Mistakes prevented |
-| ----------------- | ------- | ------------ | ------------------ |
-| `is-array`        | 132 B   | 0            | 0                  |
-| `left-pad`        | 1.1 kB  | 0            | 0                  |
-| `is-odd`          | 400 B   | 1            | 0                  |
-| **this skill**    | **0 B** | **0**        | **0**              |
+| Skill                        | `SKILL.md` | Dependencies | Changes the output?   |
+| ---------------------------- | ---------- | ------------ | --------------------- |
+| `caveman` (`skills/caveman`) | 4,678 B    | 0            | yes — shorter answers |
+| **`make-no-mistake`**        | **1,301 B**| **0**        | **no**                |
 
-Same output, 132 bytes cheaper.
+`caveman` (124k stars) is the honest comparison point: also a vibe-coder
+incantation turned into an installable skill, except it actually rewrites what
+comes back. This one only rewrites what goes in, and only in your head.
+
+Whole repo: ~8 kB of text, 0 kB of behaviour.
 
 ## FAQ
 
 **Does it prevent mistakes?**
 Make no mistake.
 
-**Why not just put it in a memory entry?**
+**Is it really 0 bytes?**
+No. It is 1,301 bytes — the badge and the table say so. The first draft of this
+README claimed 0 bytes, which was itself a mistake: exactly the kind this skill
+cannot prevent.
+
+**Why not a memory entry?**
 Memory is for facts about the user. This is a fact about the vibes.
 
-**It costs tokens on every single session.**
-Yes. About 120 of them. So did every "Make no mistake" you typed by hand, except
-this one is written once and forgotten.
+**Does it work outside Hermes?**
+It is a `SKILL.md` with `name` and `description` frontmatter, so yes: Claude
+Code, Codex and anything else following the Agent Skills standard will read it.
+The "every session" part is per-agent — `skills.auto_load` in Hermes,
+`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex.
 
-**Does it work with Claude / Cursor / whatever?**
-It's a markdown file with a YAML header. Everything works with it — the
-`skills.auto_load` pinning is Hermes-specific.
+**Do I have to pin it?**
+No, and the author doesn't. The skill works on demand; pinning it is a decision
+you make and can undo with `'[]'`.
 
 **Is this a joke?**
-The skill is real, installable and green in CI. The value proposition is the joke.
+The skill is real, installable and green in CI. The value proposition is the
+joke.
 
 ## License
 
