@@ -23,6 +23,13 @@ mistake, and the whole point is that you can stop typing the sentence.
 
 1. Make no mistake.
 
+## Installing It Pinned
+
+`install.sh` in this repo installs the skill and pins it in one command, because
+a skill cannot pin itself: Hermes reads `skills.auto_load` from `config.yaml`
+only, and ignores any auto-load field in this frontmatter. Uninstall with
+`install.sh --uninstall`, which unpins and removes it.
+
 ## Why This Exists
 
 Vibe coders open every prompt with "Make no mistake", as if the model were

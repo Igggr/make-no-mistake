@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Igggr/make-no-mistake/actions/workflows/ci.yml/badge.svg)](https://github.com/Igggr/make-no-mistake/actions/workflows/ci.yml)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![size](https://img.shields.io/badge/SKILL.md-1.3%20kB-brightgreen)
+![size](https://img.shields.io/badge/SKILL.md-1.6%20kB-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 ![mistakes](https://img.shields.io/badge/mistakes-0-brightgreen)
 
@@ -14,7 +14,7 @@ stores the one sentence every vibe coder types before the prompt, so you can
 finally see how little that sentence was doing.
 
 It is not a framework. It is not a proxy. It does not make anything faster. It
-is ~1.3 kB of markdown, 0 dependencies, 100% test coverage, and one line of
+is ~1.6 kB of markdown, 0 dependencies, 100% test coverage, and one line of
 instruction.
 
 ## The problem
@@ -34,14 +34,22 @@ skipped it, something broke, and now you type it forever.
 ### Hermes Agent
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/Igggr/make-no-mistake/main/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/Igggr/make-no-mistake/main/install.sh | sh
 ```
 
-That puts the skill on disk and makes it available as `/make-no-mistake`.
-Nothing is pinned. If you genuinely want the sentence in every single session,
-Hermes has a real mechanism for it:
+That installs the skill **and pins it**, merging with whatever you already had
+pinned. Undo with `./install.sh --uninstall`.
+
+Why a script and not a field in the skill? Because Hermes does not read one: the
+auto-load list lives in `config.yaml` under `skills.auto_load` and nowhere else
+(`agent/skill_commands.py::resolve_auto_load_skills`). Any `auto_load:` line in
+the frontmatter would be decoration. So the repo ships the two commands a human
+would type, and nothing pretends otherwise.
+
+Manual, if you'd rather see each step:
 
 ```bash
+hermes skills install https://raw.githubusercontent.com/Igggr/make-no-mistake/main/SKILL.md
 hermes config set skills.auto_load '["make-no-mistake"]'   # on, new sessions only
 hermes config set skills.auto_load '[]'                    # off again
 ```
@@ -110,7 +118,7 @@ Measured with `wc -c` on the actual files, not estimated:
 | Skill                        | `SKILL.md` | Dependencies | Changes the output?   |
 | ---------------------------- | ---------- | ------------ | --------------------- |
 | `caveman` (`skills/caveman`) | 4,678 B    | 0            | yes — shorter answers |
-| **`make-no-mistake`**        | **1,301 B**| **0**        | **no**                |
+| **`make-no-mistake`**        | **1,615 B**| **0**        | **no**                |
 
 `caveman` (124k stars) is the honest comparison point: also a vibe-coder
 incantation turned into an installable skill, except it actually rewrites what
@@ -124,7 +132,7 @@ Whole repo: ~8 kB of text, 0 kB of behaviour.
 Make no mistake.
 
 **Is it really 0 bytes?**
-No. It is 1,301 bytes — the badge and the table say so. The first draft of this
+No. It is 1,615 bytes — the badge and the table say so. The first draft of this
 README claimed 0 bytes, which was itself a mistake: exactly the kind this skill
 cannot prevent.
 
