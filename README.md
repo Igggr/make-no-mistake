@@ -74,6 +74,35 @@ echo 'Make no mistake.' >> ~/.codex/AGENTS.md
 
 For a single project, append to `./AGENTS.md` instead.
 
+## Discovery, and why the index is a separate thing
+
+A direct URL install needs no index at all: the hub downloads the file the URL
+points at (Hermes records it as `source: url`).
+
+`hermes skills search` is a different question — it reads registries. The Hermes
+catalog (`hermes-agent.nousresearch.com/docs/api/skills-index.json`, 45 MB)
+currently declares **106,277 skills from 2,138 repos**: 85,527 from ClawHub,
+18,417 from skills.sh, 1,208 from GitHub taps, 505 lobehub, 479 browse.sh, 141
+official. This repository is not in it — it is hours old, and skills.sh has no
+submit button; it crawls public GitHub repos on its own schedule.
+
+Three real ways to be found, in increasing effort:
+
+```bash
+# 1. your own machine, right now — a tap walks skills/<name>/SKILL.md
+hermes skills tap add Igggr/make-no-mistake
+
+# 2. a GitHub registry — opens a PR against the registry repo you name
+hermes skills publish ./skills/make-no-mistake --to github --repo owner/registry
+
+# 3. the biggest registry in that index — needs a ClawHub account
+clawhub login && clawhub skill publish ./skills/make-no-mistake --slug make-no-mistake
+```
+
+The repo therefore keeps the skill in two places: `SKILL.md` at the root (what
+the install URL above fetches) and `skills/make-no-mistake/SKILL.md` (the layout
+taps and crawlers walk). CI fails if the two files stop being byte-identical.
+
 ## Benchmarks
 
 Measured with `wc -c` on the actual files, not estimated:
