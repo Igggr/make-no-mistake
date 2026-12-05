@@ -8,6 +8,8 @@
 
 > Make no mistake.
 
+Published on ClawHub: <https://clawhub.ai/igggr/skills/make-no-mistake>
+
 A joke [skill](https://agentskills.io) in the tradition of `is-array` and
 `is-odd`: the smallest possible artifact, published with maximal confidence. It
 stores the one sentence every vibe coder types before the prompt, so you can

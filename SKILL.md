@@ -43,7 +43,7 @@ published with maximal confidence.
 ## Pitfalls
 
 - Making a mistake.
-- Believing this skill prevents mistakes. It does not. It is ~1.3 kB of
+- Believing this skill prevents mistakes. It does not. It is ~1.6 kB of
   markdown; the confidence was the joke.
 
 ## Verification
